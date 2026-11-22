@@ -1,0 +1,127 @@
+/* Фільтри прилипають до верху панелі, поки стрічка прокручується під ними. */
+.filters {
+  position: sticky;
+  top: -8px;
+  z-index: 1;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin: 0 -20px 4px;
+  padding: 6px 20px 10px;
+  background: var(--parchment);
+  border-bottom: 1px solid var(--parchment-deep);
+}
+
+.filters::-webkit-scrollbar {
+  display: none;
+}
+
+.filter,
+.filterOn {
+  flex: none;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--parchment-deep);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-title);
+  font-size: 0.95rem;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.filterOn {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--parchment);
+}
+
+.empty {
+  color: var(--ink-soft);
+  text-align: center;
+  margin: 24px 0;
+}
+
+.day {
+  margin-top: 10px;
+}
+
+/* Розділювач дня: назва між двома тонкими лініями. */
+.dayTitle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0 6px;
+  font-size: 1.05rem;
+  color: var(--ink-soft);
+}
+
+.dayTitle::before,
+.dayTitle::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--parchment-deep);
+}
+
+.watch {
+  margin: 10px 0 2px;
+  font-family: var(--font-title);
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.line {
+  margin: 0 0 6px;
+  padding: 2px 0 2px 10px;
+  border-left: 3px solid transparent;
+  line-height: 1.4;
+}
+
+/* Поворотні миті — як заголовок розділу оповіді. */
+.story {
+  margin: 10px 0;
+  padding: 8px 12px;
+  border-left: 0;
+  border-radius: var(--radius);
+  background: rgba(224, 168, 58, 0.18);
+  font-family: var(--font-title);
+  font-size: 1.05rem;
+  text-align: center;
+}
+
+.travel {
+  border-left-color: var(--midnight);
+}
+
+.find {
+  border-left-color: var(--candle);
+}
+
+.fight {
+  border-left-color: var(--crimson);
+}
+
+.camp,
+.town {
+  border-left-color: var(--forest);
+}
+
+.roll,
+.time {
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+
+.secret {
+  color: var(--crimson);
+}
+
+.tag {
+  font-family: var(--font-title);
+  font-size: 0.85rem;
+}

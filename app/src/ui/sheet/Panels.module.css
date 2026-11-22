@@ -1,0 +1,93 @@
+.note {
+  margin: 0 0 12px;
+  color: var(--ink-soft);
+}
+
+.checks {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  font-family: var(--font-title);
+}
+
+.check input {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--ink);
+}
+
+.results {
+  margin: 0 0 14px;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.num {
+  width: 110px;
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: var(--radius);
+  border: 1.5px solid var(--parchment-deep);
+  background: #fffaf0;
+  font: inherit;
+}
+
+.h3 {
+  font-size: 1.1rem;
+  margin: 6px 0 8px;
+}
+
+.bankItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.dice {
+  display: flex;
+  gap: 8px;
+  margin: 0 0 10px;
+}
+
+.dice span {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  border: 2px solid var(--ink);
+  font-family: var(--font-title);
+  font-size: 1.4rem;
+  background: #fffaf0;
+}
+
+.dice .mark {
+  background: #e8dcf3;
+}
+
+.dice .six {
+  background: var(--crimson);
+  color: var(--parchment);
+}
+
+.danger {
+  color: var(--crimson);
+}

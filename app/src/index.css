@@ -1,0 +1,108 @@
+@import '@fontsource/kurale/400.css';
+@import '@fontsource/alegreya/400.css';
+@import '@fontsource/alegreya/400-italic.css';
+@import '@fontsource/alegreya/700.css';
+
+/* Токени стилю (SPEC 8.1) */
+:root {
+  --parchment: #f2e6c9;
+  --parchment-deep: #e4d3ab;
+  --ink: #3a2a1e;
+  --ink-soft: #6b5442;
+  --midnight: #1f2a44;
+  --midnight-deep: #141c30;
+  --candle: #e0a83a;
+  --crimson: #9e2b25;
+  --forest: #3f6b4a;
+  --royal: #5b3a7a;
+
+  --font-title: 'Kurale', 'Georgia', serif;
+  --font-body: 'Alegreya', 'Georgia', serif;
+
+  --radius: 10px;
+  --radius-lg: 18px;
+  --shadow-card: 0 2px 0 rgba(58, 42, 30, 0.25), 0 6px 14px rgba(0, 0, 0, 0.25);
+  --shadow-lift: 0 14px 30px rgba(0, 0, 0, 0.45);
+
+  /* Безпечні зони: системні (iPhone, iPad) + Telegram (Bot API 8.0). */
+  --safe-top: max(env(safe-area-inset-top), calc(var(--tg-safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px)));
+  --safe-bottom: max(env(safe-area-inset-bottom), var(--tg-safe-area-inset-bottom, 0px));
+  --safe-left: env(safe-area-inset-left);
+  --safe-right: env(safe-area-inset-right);
+
+  color-scheme: dark;
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.4;
+  color: var(--parchment);
+  background: var(--midnight);
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  /* Без «гумового» прокручування сторінки і жесту «потягни, щоб оновити». */
+  overscroll-behavior: none;
+}
+
+body {
+  background: radial-gradient(ellipse at 50% 0%, #2a3758 0%, var(--midnight) 55%, var(--midnight-deep) 100%);
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-title);
+  font-weight: 400;
+  margin: 0;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+/* Усе, що можна затиснути чи перетягнути: без системних меню, виділення і прокрутки. */
+.gesture-surface {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* «Великий текст» у налаштуваннях: усі rem-розміри ростуть разом із коренем. */
+html[data-large-text] {
+  font-size: 19px;
+}
+
+/* «Менше руху»: системне налаштування або перемикач у застосунку (SPEC 8.4). */
+html[data-reduced-motion] *,
+html[data-reduced-motion] *::before,
+html[data-reduced-motion] *::after {
+  animation-duration: 1ms !important;
+  transition-duration: 1ms !important;
+}
+
+.link-button {
+  margin-top: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: var(--radius);
+  border: 0;
+  background: var(--candle);
+  color: var(--ink);
+  font-family: var(--font-title);
+  cursor: pointer;
+}

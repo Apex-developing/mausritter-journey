@@ -1,0 +1,408 @@
+.wrap {
+  /* 5 клітинок + 4 проміжки + відступи сторінки й аркуша мають влізти в ширину екрана. */
+  --cell: min(calc((100vw - 80px) / var(--cols, 5)), 128px);
+  position: relative;
+  padding: 12px;
+  background: var(--parchment);
+  color: var(--ink);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  width: max-content;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.zones {
+  display: grid;
+  grid-template-columns: repeat(5, var(--cell));
+  gap: 6px;
+  font-family: var(--font-title);
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(5, var(--cell));
+  grid-template-rows: repeat(2, var(--cell));
+  position: relative;
+}
+
+/* ── Клітинки ─────────────────────────────── */
+
+.cell {
+  position: relative;
+  border: 2px dashed rgba(58, 42, 30, 0.28);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.25);
+  cursor: pointer;
+  padding: 0;
+  transition: background 120ms, border-color 120ms;
+}
+
+.paw {
+  background: rgba(224, 168, 58, 0.14);
+}
+.body {
+  background: rgba(63, 107, 74, 0.12);
+}
+
+.cellNo {
+  position: absolute;
+  top: 4px;
+  left: 8px;
+  font-family: var(--font-title);
+  font-size: 0.8rem;
+  color: rgba(58, 42, 30, 0.4);
+}
+
+.plus {
+  font-size: 1.8rem;
+  color: rgba(58, 42, 30, 0.25);
+}
+
+.hlOk {
+  border-color: var(--forest);
+  border-style: solid;
+  background: rgba(63, 107, 74, 0.3);
+}
+
+.hlBad {
+  border-color: var(--crimson);
+  border-style: solid;
+  background: rgba(158, 43, 37, 0.25);
+}
+
+.moveTarget {
+  border-color: var(--candle);
+  border-style: solid;
+  animation: pulse 1s ease-in-out infinite alternate;
+}
+
+@keyframes pulse {
+  to {
+    background: rgba(224, 168, 58, 0.35);
+  }
+}
+
+/* ── Картки ───────────────────────────────── */
+
+.card {
+  z-index: 1;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  cursor: grab;
+  transition: transform 160ms ease, opacity 160ms ease, box-shadow 160ms ease;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.pressed {
+  /* Повільне «вдавлювання», поки триває затискання — видно, що зараз буде меню. */
+  transform: scale(0.94);
+  transition: transform 450ms ease-out;
+}
+
+.dimmed {
+  opacity: 0.3;
+}
+
+.face {
+  position: relative;
+  height: 100%;
+  border-radius: var(--radius);
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow: hidden;
+  border: 2px solid var(--ink);
+  background: #fbf5e6;
+}
+
+.weapon .face,
+.ghost .face {
+  background: linear-gradient(160deg, #fbf5e6, #ead9b3);
+}
+.armour .face {
+  background: linear-gradient(160deg, #e9eef0, #c9d2d6);
+}
+.light .face {
+  background: linear-gradient(160deg, #fff1cf, #f3cf86);
+}
+.food .face {
+  background: linear-gradient(160deg, #f6ead2, #dcc49a);
+}
+.spell .face {
+  background: linear-gradient(160deg, #e8dcf3, #b9a2d3);
+}
+.condition .face {
+  background: linear-gradient(160deg, #f4d9d6, #d99f98);
+}
+
+.name {
+  font-family: var(--font-title);
+  font-size: clamp(0.72rem, 2.2vw, 1.05rem);
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.stat {
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.dots {
+  margin-top: auto;
+  display: flex;
+  gap: 4px;
+}
+
+.dot,
+.dotOn {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink);
+}
+
+.dotOn {
+  /* Як позначка олівцем на паперовому аркуші. */
+  background: var(--ink);
+  box-shadow: inset 0 0 0 2px #fbf5e6;
+}
+
+.depleted {
+  filter: grayscale(0.85);
+}
+
+.depletedLabel {
+  position: absolute;
+  inset: auto 0 38% 0;
+  text-align: center;
+  transform: rotate(-12deg);
+  font-family: var(--font-title);
+  color: var(--crimson);
+  border-top: 2px solid var(--crimson);
+  border-bottom: 2px solid var(--crimson);
+  background: rgba(251, 245, 230, 0.85);
+}
+
+.ghost {
+  position: fixed;
+  z-index: 40;
+  pointer-events: none;
+  transform: rotate(-4deg) scale(1.06);
+  box-shadow: var(--shadow-lift);
+  border-radius: var(--radius);
+  color: var(--ink);
+}
+
+/* ── Меню, вибір, підказки ────────────────── */
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.desc {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.menuRow {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.menuRow > * {
+  flex: 1 1 140px;
+}
+
+.picker {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.pick {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 10px;
+  align-items: center;
+  text-align: left;
+  padding: 10px;
+  border-radius: var(--radius);
+  border: 1.5px solid var(--parchment-deep);
+  background: #fbf5e6;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.pickShape {
+  grid-row: 1 / span 2;
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  background: var(--parchment-deep);
+}
+.shape11 {
+  width: 16px;
+  height: 16px;
+}
+.shape12 {
+  width: 16px;
+  height: 32px;
+}
+.shape21 {
+  width: 32px;
+  height: 16px;
+}
+
+.pickName {
+  font-family: var(--font-title);
+}
+
+.pickHint {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(90px + var(--safe-bottom));
+  translate: -50% 0;
+  z-index: 60;
+  background: var(--ink);
+  color: var(--parchment);
+  padding: 8px 16px;
+  border-radius: 999px;
+  box-shadow: var(--shadow-lift);
+  white-space: nowrap;
+}
+
+.moveBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  font-family: var(--font-title);
+}
+
+.gear .face {
+  background: linear-gradient(160deg, #f7efdc, #e2d2ad);
+}
+.ammo .face {
+  background: linear-gradient(160deg, #f1e8d6, #d2bf98);
+}
+.treasure .face {
+  background: linear-gradient(160deg, #fff4c2, #e9c75c);
+}
+
+/* Перевантаження: предмети поза сіткою */
+.overflow {
+  margin-top: 12px;
+  padding: 10px;
+  border: 2px dashed var(--crimson);
+  border-radius: var(--radius);
+  background: rgba(158, 43, 37, 0.08);
+}
+
+.overflowTitle {
+  font-family: var(--font-title);
+  color: var(--crimson);
+  margin: 0 0 8px;
+}
+
+.overflowRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.overflowRow .card {
+  width: calc(var(--cell) * 0.8);
+  height: calc(var(--cell) * 0.8);
+}
+
+.clear {
+  margin: 0;
+  font-style: italic;
+  color: var(--royal);
+}
+
+.tabsRow {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  margin-bottom: 10px;
+  scrollbar-width: none;
+}
+
+.tabsRow button {
+  flex: none;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1.5px solid var(--parchment-deep);
+  background: #fbf5e6;
+  color: var(--ink);
+  font-family: var(--font-title);
+  cursor: pointer;
+}
+
+.tabsRow .tabOn {
+  background: var(--ink);
+  color: var(--parchment);
+  border-color: var(--ink);
+}
+
+.search {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 14px;
+  margin-bottom: 10px;
+  border-radius: var(--radius);
+  border: 1.5px solid var(--parchment-deep);
+  background: #fffaf0;
+  color: var(--ink);
+  font: inherit;
+}
+
+/* Картка з ілюстрацією: картинка на все поле, назва й крапки — поверх на смузі. */
+.withImage {
+  padding: 0;
+  justify-content: flex-end;
+}
+
+.art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.withImage .name,
+.withImage .stat,
+.withImage .dots {
+  position: relative;
+  background: rgba(251, 245, 230, 0.88);
+  padding: 2px 6px;
+}
+
+.withImage .dots {
+  margin-top: 0;
+  padding-bottom: 6px;
+}

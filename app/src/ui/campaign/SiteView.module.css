@@ -1,0 +1,202 @@
+.wrap {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 8px 12px;
+  border: 3px solid transparent;
+}
+
+.gm {
+  border-color: var(--crimson);
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.title {
+  font-size: 1.3rem;
+  color: var(--candle);
+}
+
+.sub {
+  margin: 2px 0 0;
+  opacity: 0.75;
+  font-size: 0.9rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.gmNote {
+  color: #f0a29b;
+  margin: 8px 0 0;
+}
+
+.graphScroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  margin-top: 10px;
+  border-radius: var(--radius-lg);
+  background: radial-gradient(circle at 30% 30%, #2a3758, #141c30);
+  display: grid;
+  place-items: center;
+}
+
+.graph {
+  display: block;
+}
+
+.link {
+  stroke: var(--parchment);
+  stroke-width: 4;
+  opacity: 0.6;
+}
+
+.secret {
+  stroke: var(--candle);
+  stroke-width: 3;
+  stroke-dasharray: 6 6;
+}
+
+.room {
+  cursor: pointer;
+}
+
+.room circle {
+  stroke: var(--ink);
+  stroke-width: 3;
+  fill: var(--parchment);
+  transition: fill 200ms;
+}
+
+.room text {
+  font-family: var(--font-title);
+  font-size: 20px;
+  fill: var(--ink);
+  pointer-events: none;
+}
+
+.room .entrance {
+  font-size: 12px;
+  fill: var(--candle);
+}
+
+.door circle {
+  fill: #2a3758;
+  stroke: var(--candle);
+  stroke-dasharray: 4 4;
+}
+
+.door text {
+  fill: var(--candle);
+}
+
+.cleared circle {
+  fill: #b9c9a5;
+}
+
+.hidden circle {
+  fill: #6b6f7d;
+}
+
+.here circle {
+  stroke: var(--candle);
+  stroke-width: 6;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.card p {
+  margin: 0;
+}
+
+.block {
+  border-top: 1px solid var(--parchment-deep);
+  padding-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.block h3 {
+  font-size: 1.1rem;
+}
+
+.muted {
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+
+.treasure {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.treasure li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.taken {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: var(--font-title);
+  font-size: 0.9rem;
+}
+
+.field textarea {
+  min-height: 60px;
+  font: inherit;
+  font-family: var(--font-body);
+  padding: 8px 10px;
+  border-radius: var(--radius);
+  border: 1.5px solid var(--parchment-deep);
+  background: #fffaf0;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.taker {
+  min-height: 38px;
+  border-radius: var(--radius);
+  border: 1.5px solid var(--parchment-deep);
+  background: #fffaf0;
+  font: inherit;
+  margin-bottom: 6px;
+}
+
+/* Назва локації займає місце між «☰» і діями. */
+.top > div:first-of-type {
+  flex: 1;
+  min-width: 0;
+}

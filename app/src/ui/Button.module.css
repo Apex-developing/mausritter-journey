@@ -1,0 +1,48 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px; /* мінімальна ціль дотику */
+  padding: 0 18px;
+  border-radius: var(--radius);
+  border: 1.5px solid transparent;
+  font-family: var(--font-title);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 120ms ease, filter 120ms ease;
+  touch-action: manipulation;
+}
+
+.button:active {
+  transform: translateY(1px) scale(0.98);
+  filter: brightness(0.95);
+}
+
+.button:disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.primary {
+  background: var(--candle);
+  color: var(--ink);
+  box-shadow: 0 2px 0 #9c7124;
+}
+
+.ghost {
+  background: transparent;
+  border-color: currentColor;
+}
+
+.danger {
+  background: var(--crimson);
+  color: var(--parchment);
+  box-shadow: 0 2px 0 #5e1915;
+}
+
+.magic {
+  background: var(--royal);
+  color: var(--parchment);
+  box-shadow: 0 2px 0 #392349;
+}

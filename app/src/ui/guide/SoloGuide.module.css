@@ -1,0 +1,71 @@
+/* Колір успадковується: та сама шпаргалка лежить і на нічному тлі меню, і на пергаменті панелі. */
+.guide {
+  line-height: 1.5;
+}
+
+.lead {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+}
+
+.step {
+  padding: 14px 0 4px;
+  border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+  margin-top: 12px;
+}
+
+.h {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 6px;
+  font-size: 1.15rem;
+}
+
+.n {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--candle);
+  color: var(--ink);
+  font-size: 0.95rem;
+}
+
+.step p {
+  margin: 0 0 8px;
+}
+
+.list {
+  margin: 0 0 8px;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.table {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 12px;
+  margin: 0 0 8px;
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  background: color-mix(in srgb, currentColor 7%, transparent);
+}
+
+.table dt {
+  font-family: var(--font-title);
+}
+
+.table dd {
+  margin: 0;
+}
+
+.tip {
+  margin: 8px 0 0;
+  font-style: italic;
+  opacity: 0.8;
+}

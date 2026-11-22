@@ -1,0 +1,14 @@
+{
+  "name": "mausritter-journey-root",
+  "private": true,
+  "description": "Корінь репозиторію: команди передаються в app/. Сам застосунок — у app/package.json.",
+  "scripts": {
+    "setup": "npm --prefix app install",
+    "dev": "npm --prefix app run dev",
+    "test": "npm --prefix app test",
+    "build": "npm --prefix app run build",
+    "preview": "npm --prefix app run preview",
+    "lint": "npm --prefix app run lint",
+    "assets": "npm --prefix app run assets"
+  }
+}

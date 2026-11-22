@@ -1,0 +1,340 @@
+.page {
+  height: 100%;
+  overflow-y: auto;
+  padding: 8px 16px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  padding: 0;
+  margin: 0 auto;
+  max-width: 1000px;
+  width: 100%;
+}
+
+.steps li {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(242, 230, 201, 0.25);
+  font-family: var(--font-title);
+  font-size: 0.85rem;
+  opacity: 0.6;
+}
+
+.steps .now {
+  opacity: 1;
+  border-color: var(--candle);
+  color: var(--candle);
+}
+
+.steps .done {
+  opacity: 0.85;
+}
+
+.card {
+  max-width: 900px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 16px 18px;
+  border-radius: var(--radius-lg);
+  background: var(--parchment);
+  color: var(--ink);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card h2 {
+  font-size: 1.25rem;
+}
+
+.card p {
+  margin: 0;
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 10px;
+}
+
+.choices button,
+.sizes button,
+.hooks button {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  border: 2px solid var(--parchment-deep);
+  background: #fbf5e6;
+  text-align: left;
+  cursor: pointer;
+}
+
+.choices .on,
+.sizes .on,
+.hooks .on {
+  border-color: var(--ink);
+  background: #fff4d8;
+}
+
+.input {
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: var(--radius);
+  border: 1.5px solid var(--parchment-deep);
+  background: #fffaf0;
+  color: var(--ink);
+  font: inherit;
+  flex: 1 1 200px;
+}
+
+textarea.input {
+  min-height: 70px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.small {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-title);
+}
+
+.small input {
+  width: 60px;
+  min-height: 40px;
+  border-radius: var(--radius);
+  border: 1.5px solid var(--parchment-deep);
+  text-align: center;
+  font: inherit;
+}
+
+.muted {
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+
+.note {
+  padding: 8px 12px;
+  border-radius: var(--radius);
+  background: rgba(63, 107, 74, 0.15);
+}
+
+.nav {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  max-width: 1000px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.toggle {
+  display: flex;
+  flex-wrap: wrap;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1.5px solid var(--parchment-deep);
+  width: fit-content;
+}
+
+.toggle button {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 0;
+  background: #fbf5e6;
+  font-family: var(--font-title);
+  cursor: pointer;
+}
+
+.toggle .on {
+  background: var(--ink);
+  color: var(--parchment);
+}
+
+.label {
+  font-family: var(--font-title);
+  margin-bottom: -4px !important;
+}
+
+/* Розмір мапи: кількість гексів і скільки це вечорів гри. */
+.sizes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 8px;
+}
+
+.hooks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+  gap: 8px;
+}
+
+.sizes span,
+.hooks span,
+.choices span {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.advanced {
+  border-top: 1px dashed var(--parchment-deep);
+  padding-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.advanced summary {
+  cursor: pointer;
+  font-family: var(--font-title);
+  color: var(--ink-soft);
+}
+
+.advanced[open] > * + * {
+  margin-top: 10px;
+}
+
+.seed {
+  width: 180px !important;
+  text-align: left !important;
+  padding: 0 8px;
+}
+
+.rules {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+}
+
+.rules label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-title);
+}
+
+.stepper strong {
+  min-width: 1.5em;
+  text-align: center;
+  font-size: 1.3rem;
+}
+
+/* Місця за столом: номер = черга ходу. */
+.slots {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.slot {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: var(--radius);
+  border: 2px solid var(--parchment-deep);
+  background: #fbf5e6;
+}
+
+.slotNo {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--parchment);
+  font-family: var(--font-title);
+}
+
+.slotBody {
+  min-width: 0;
+}
+
+.slotBody .input {
+  min-width: 0;
+}
+
+/* На телефоні: номер і стрілки — рядком зверху, вибір мишеняти — на всю ширину під ними. */
+@media (max-width: 560px) {
+  .slot {
+    grid-template-columns: auto 1fr;
+  }
+
+  .slotActions {
+    grid-row: 1;
+    grid-column: 2;
+  }
+
+  .slotBody {
+    grid-column: 1 / -1;
+  }
+
+  .slotBody .input {
+    flex-basis: 100%;
+  }
+}
+
+.who {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.slotActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 2px;
+}
+
+.prologue h2 {
+  font-size: 1.5rem;
+}
+
+/* Квест читається як лист від замовника. */
+.letter {
+  margin: 0;
+  padding: 14px 16px;
+  border-left: 4px solid var(--candle);
+  background: #fff8e6;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.rumour {
+  font-style: italic;
+}
+
+/* У колонці картки flex-basis поля став би висотою — поле назви роздувалось. */
+.card > .input {
+  flex: none;
+}

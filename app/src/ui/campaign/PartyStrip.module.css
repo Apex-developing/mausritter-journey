@@ -1,0 +1,218 @@
+.strip {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px;
+  min-height: 0;
+  width: 112px;
+  background: rgba(10, 14, 26, 0.55);
+  border-right: 1px solid rgba(242, 230, 201, 0.12);
+}
+
+.round {
+  font-family: var(--font-title);
+  color: #f0a29b;
+  text-align: center;
+}
+
+.list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.member {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 4px;
+  border-radius: var(--radius);
+  border: 2px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  text-align: center;
+}
+
+.hireling {
+  opacity: 0.85;
+  transform: scale(0.92);
+}
+
+.active {
+  border-color: var(--candle);
+  background: rgba(224, 168, 58, 0.15);
+}
+
+.enemies {
+  cursor: default;
+  background: rgba(158, 43, 37, 0.3);
+}
+
+.enemies.active {
+  border-color: var(--crimson);
+}
+
+.enemyIcon {
+  font-size: 1.6rem;
+}
+
+/* Кільце ПЗ навколо портрета: conic-gradient за часткою поточних ПЗ. */
+.ring {
+  border-radius: 50%;
+  padding: 3px;
+  background: conic-gradient(var(--forest) calc(var(--pct) * 360deg), rgba(158, 43, 37, 0.7) 0);
+  display: grid;
+  place-items: center;
+}
+
+.name {
+  font-family: var(--font-title);
+  font-size: 0.85rem;
+  line-height: 1.1;
+}
+
+.hp {
+  font-size: 0.72rem;
+  opacity: 0.8;
+}
+
+.empty {
+  font-size: 0.85rem;
+  opacity: 0.7;
+}
+
+.buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.buttons > * {
+  padding: 0 6px;
+}
+
+.tip {
+  margin: 0;
+  font-size: 0.72rem;
+  opacity: 0.75;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0;
+}
+
+.checks {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.checks li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+}
+
+.muted {
+  color: var(--ink-soft);
+}
+
+.toggle {
+  display: flex;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1.5px solid var(--parchment-deep);
+}
+
+.toggle button {
+  min-height: 34px;
+  padding: 0 10px;
+  border: 0;
+  background: #fbf5e6;
+  cursor: pointer;
+}
+
+.toggle .on {
+  background: var(--forest);
+  color: var(--parchment);
+}
+
+.toggle .off {
+  background: var(--crimson);
+  color: var(--parchment);
+}
+
+.drawerBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  background: rgba(10, 14, 26, 0.5);
+}
+
+.drawer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(760px, 100%);
+  background: var(--midnight);
+  box-shadow: -10px 0 40px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--safe-top);
+}
+
+.drawerTop {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: 8px 12px 0;
+}
+
+.drawer > :last-child {
+  flex: 1;
+  min-height: 0;
+}
+
+.drawerNote,
+.external {
+  padding: 16px;
+}
+
+.external h2 {
+  color: var(--candle);
+}
+
+@media (max-width: 700px) {
+  .strip {
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
+    border-right: 0;
+    border-bottom: 1px solid rgba(242, 230, 201, 0.12);
+  }
+  .list {
+    flex-direction: row;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+  .member {
+    min-width: 76px;
+  }
+  .tip {
+    display: none;
+  }
+}

@@ -1,0 +1,134 @@
+.page {
+  height: 100%;
+  overflow-y: auto;
+  padding: calc(12px + var(--safe-top)) 16px calc(32px + var(--safe-bottom));
+  max-width: 600px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.top {
+  display: flex;
+}
+
+.hero {
+  text-align: center;
+  padding: 18px 12px 22px;
+  border-radius: var(--radius-lg);
+}
+
+/* Перемога — тепле світло свічки; загибель — тихий сірий присмерк. */
+.gold {
+  background: radial-gradient(ellipse at 50% 0%, rgba(224, 168, 58, 0.35), transparent 70%);
+}
+
+.grey {
+  background: radial-gradient(ellipse at 50% 0%, rgba(242, 230, 201, 0.12), transparent 70%);
+}
+
+.kicker {
+  font-family: var(--font-title);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  opacity: 0.7;
+}
+
+.title {
+  margin: 6px 0 4px;
+  font-size: 1.9rem;
+  line-height: 1.15;
+  color: var(--candle);
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
+}
+
+.grey .title {
+  color: var(--parchment);
+}
+
+.campaign {
+  margin: 0;
+  opacity: 0.7;
+}
+
+.lead p {
+  margin: 0 0 10px;
+  line-height: 1.5;
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+}
+
+/* П'ять у ряд, на вузькому — три й два, без порожньої клітинки. */
+.stat {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  padding: 10px 4px;
+  border-radius: var(--radius);
+  background: rgba(242, 230, 201, 0.08);
+  text-align: center;
+}
+
+.stat dd {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: 1.6rem;
+  color: var(--candle);
+}
+
+.stat dt {
+  font-size: 0.8rem;
+  opacity: 0.75;
+  line-height: 1.2;
+}
+
+.moments,
+.fallen {
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  background: var(--parchment);
+  color: var(--ink);
+}
+
+.moments h3,
+.fallen h3 {
+  margin: 0 0 8px;
+  font-size: 1.1rem;
+}
+
+.moments ol,
+.fallen ul {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.when {
+  display: block;
+  font-family: var(--font-title);
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+@media (max-width: 420px) {
+  .stat {
+    flex-basis: 28%;
+  }
+}

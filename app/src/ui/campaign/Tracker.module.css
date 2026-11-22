@@ -1,0 +1,323 @@
+.bar {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px 10px calc(6px + var(--safe-bottom));
+  background: rgba(10, 14, 26, 0.72);
+  border-top: 1px solid rgba(242, 230, 201, 0.12);
+}
+
+/* «Що далі?» — одна порада над панеллю; уся вона — кнопка дії. */
+.hint {
+  display: flex;
+  align-items: stretch;
+  border-radius: var(--radius);
+  background: rgba(242, 230, 201, 0.1);
+  border: 1px solid rgba(232, 177, 74, 0.45);
+}
+
+.hintBody {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 4px 7px 12px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  font: inherit;
+  font-size: 0.92rem;
+  line-height: 1.35;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.hintKicker {
+  font-family: var(--font-title);
+  color: var(--candle);
+}
+
+.hintGo {
+  font-family: var(--font-title);
+  color: var(--candle);
+  white-space: nowrap;
+}
+
+.hintClose {
+  width: 40px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  opacity: 0.6;
+  cursor: pointer;
+}
+
+@media (max-width: 560px) {
+  .hintKicker {
+    display: none;
+  }
+  .hintBody {
+    font-size: 0.86rem;
+  }
+  .time {
+    font-size: 0.82rem;
+  }
+  .chip {
+    min-height: 30px;
+    font-size: 0.85rem;
+  }
+}
+
+.status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+}
+
+.context {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.chip {
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(232, 177, 74, 0.6);
+  background: transparent;
+  color: var(--candle);
+  font-family: var(--font-title);
+  font-size: 0.9rem;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.time {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-title);
+  font-size: 0.95rem;
+}
+
+.watchDots {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.dot,
+.dotOn {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.5px solid var(--candle);
+}
+
+.dotOn {
+  background: var(--candle);
+}
+
+/* П'ять головних дій: однакові клітинки, іконка над підписом — під великий палець. */
+.actions {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+}
+
+.action {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 54px;
+  padding: 4px 2px;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--parchment);
+  font-family: var(--font-title);
+  font-size: 0.85rem;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.action:hover {
+  background: rgba(242, 230, 201, 0.08);
+}
+
+.action:active {
+  background: rgba(242, 230, 201, 0.16);
+}
+
+.action svg {
+  color: var(--candle);
+}
+
+.badge {
+  position: absolute;
+  top: 8px;
+  right: calc(50% - 18px);
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--crimson);
+  box-shadow: 0 0 0 2px rgba(10, 14, 26, 0.9);
+}
+
+.h {
+  font-size: 1.05rem;
+  margin: 8px 0 0;
+}
+
+/* Подорож: шість виходів, розкладені як на компасі. */
+.compass {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.exit {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-height: 64px;
+  padding: 8px 10px;
+  border-radius: var(--radius);
+  border: 1.5px solid var(--parchment-deep);
+  background: #fffaf0;
+  color: var(--ink);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.exit:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.exitKnown {
+  border-color: var(--candle);
+  box-shadow: inset 0 0 0 1px var(--candle);
+}
+
+.exitDir {
+  font-family: var(--font-title);
+  font-size: 0.92rem;
+}
+
+.exitN {
+  color: var(--ink-soft);
+}
+
+.exitWhat {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  line-height: 1.25;
+}
+
+@media (max-width: 420px) {
+  .compass {
+    gap: 6px;
+  }
+  .exit {
+    padding: 6px 7px;
+  }
+  .exitDir {
+    font-size: 0.82rem;
+  }
+}
+
+.restList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.muted {
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.diceTop {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.switch {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dice {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.die {
+  min-height: 56px;
+  border-radius: 12px;
+  border: 2px solid var(--ink);
+  background: #fffaf0;
+  font-family: var(--font-title);
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.die:active {
+  transform: rotate(-6deg) scale(0.96);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.num {
+  width: 90px;
+  min-height: 42px;
+  padding: 0 10px;
+  border-radius: var(--radius);
+  border: 1.5px solid var(--parchment-deep);
+  background: #fffaf0;
+  font: inherit;
+}
+
+.last {
+  margin: 14px 0 0;
+  font-family: var(--font-title);
+  font-size: 1.3rem;
+}
+
+.oracle {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--parchment-deep);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.oracle p {
+  margin: 0;
+}

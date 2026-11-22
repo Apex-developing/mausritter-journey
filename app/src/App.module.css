@@ -1,0 +1,54 @@
+.app {
+  height: 100%;
+  display: grid;
+  grid-template-rows: 1fr;
+  padding-top: var(--safe-top);
+  padding-left: var(--safe-left);
+  padding-right: var(--safe-right);
+}
+
+/* Підекрани (мишенята, пригоди, налаштування) мають смугу «← Назва». */
+.withHeader {
+  grid-template-rows: auto 1fr;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 8px 4px;
+}
+
+.back {
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  font-size: 1.4rem;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.back:hover {
+  background: rgba(242, 230, 201, 0.08);
+}
+
+.title {
+  font-size: 1.35rem;
+  color: var(--candle);
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
+}
+
+.main {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.loading {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-title);
+  opacity: 0.7;
+}

@@ -1,0 +1,15 @@
+# Правила й пригоди — комерційні PDF, у публічний репозиторій не йдуть.
+doc/
+
+node_modules/
+dist/
+dev-dist/
+coverage/
+*.log
+.DS_Store
+.vite/
+*.local
+.claude/settings.local.json
+
+# Збережені пригоди гравців — особисті, лишаються на пристрої.
+*.mausritter-adventure.json
