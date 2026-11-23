@@ -6,6 +6,7 @@ import { useSettings, type AppSettings } from '../../state/settings';
 import { Button } from '../Button';
 import { saveJsonFile } from '../library/fileIO';
 import { useToast } from '../Toast';
+import { LegalSheet } from '../menu/LegalSheet';
 import s from './SettingsScreen.module.css';
 
 type Opt<K extends keyof AppSettings> = { v: AppSettings[K]; label: string }[];
@@ -78,6 +79,7 @@ export function SettingsScreen() {
   const toast = useToast();
   const fileRef = useRef<HTMLInputElement>(null);
   const storage = useStorageInfo();
+  const [legal, setLegal] = useState(false);
   const campaignCount = useCampaigns((st) => Object.keys(st.campaigns).length);
   const mouseCount = useMice((st) => Object.keys(st.mice).length);
 
@@ -166,7 +168,16 @@ export function SettingsScreen() {
           Mausritter Journey — безкоштовний помічник для настільної рольової гри Mausritter: листи мишенят, мапа гексів, оракул для соло й режим
           Майстра. Працює без мережі.
         </p>
+        <div className={s.row}>
+          <Button variant="ghost" onClick={() => setLegal(true)}>
+            Ліцензія Mausritter і права
+          </Button>
+        </div>
+        <p className={s.note} lang="en">
+          Made by Sergii Trynchuk / Apex-Developing 2026
+        </p>
       </section>
+      <LegalSheet open={legal} onClose={() => setLegal(false)} />
       {toast.node}
     </div>
   );

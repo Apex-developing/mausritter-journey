@@ -4,6 +4,10 @@ import { useCampaigns } from '../../state/campaigns';
 import { useMice } from '../../state/mice';
 import { Avatar } from '../Avatar';
 import { WATCH_NAMES } from '../campaign/clockText';
+import { useState } from 'react';
+import { ExternalLink } from '../ExternalLink';
+import { DONATE_URL, MAUSRITTER_COPYRIGHT } from './legal';
+import { LegalSheet } from './LegalSheet';
 import { lastCampaign } from './lastCampaign';
 import s from './MainMenu.module.css';
 
@@ -24,6 +28,7 @@ export function MainMenu({ onGo }: { onGo: (t: MenuTarget) => void }) {
   const last = lastCampaign(campaigns, activeId);
   const count = Object.keys(campaigns).length;
   const party = last ? last.playerIds.map((id) => mice[id]).filter((m) => !!m) : [];
+  const [legal, setLegal] = useState(false);
 
   return (
     <div className={s.page}>
@@ -85,6 +90,36 @@ export function MainMenu({ onGo }: { onGo: (t: MenuTarget) => void }) {
           <span className={s.itemSub}>Кубики, вигляд, резервна копія</span>
         </button>
       </nav>
+
+      <footer className={s.footer}>
+        <ExternalLink href={DONATE_URL} className={s.support}>
+          <svg className={s.heart} viewBox="0 0 24 24" aria-hidden>
+            <defs>
+              <clipPath id="mr-heart">
+                <path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.7 4.5 6.4 4.1c2.2-.2 4 1 5.6 3 1.6-2 3.4-3.2 5.6-3 3.7.4 5.5 4.3 4 7.7C19.5 16.4 12 21 12 21z" />
+              </clipPath>
+            </defs>
+            <g clipPath="url(#mr-heart)">
+              <rect width="24" height="12" fill="#0057b7" />
+              <rect y="12" width="24" height="12" fill="#ffd700" />
+            </g>
+          </svg>
+          <span>
+            <span className={s.supportTitle}>Підтримаймо наших захисників</span>
+            <span className={s.supportSub}>Донат фонду «Повернись живим» ↗</span>
+          </span>
+        </ExternalLink>
+
+        <button className={s.legalLink} onClick={() => setLegal(true)}>
+          Ліцензія Mausritter і права
+        </button>
+        <p className={s.credits} lang="en">
+          {MAUSRITTER_COPYRIGHT}
+          <br />
+          Made by Sergii Trynchuk / Apex-Developing 2026
+        </p>
+      </footer>
+      <LegalSheet open={legal} onClose={() => setLegal(false)} />
     </div>
   );
 }

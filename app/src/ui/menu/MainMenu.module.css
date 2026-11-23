@@ -117,3 +117,77 @@
   font-size: 0.85rem;
   opacity: 0.65;
 }
+
+/* Низ меню: донат, ліцензія, підпис — притиснуті донизу, коли меню коротке. */
+.footer {
+  margin-top: auto;
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.support {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  border: 1.5px solid rgba(255, 215, 0, 0.45);
+  background: rgba(0, 87, 183, 0.22);
+  color: var(--parchment);
+  text-align: left;
+  text-decoration: none;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.support:hover {
+  background: rgba(0, 87, 183, 0.35);
+  transform: translateY(-1px);
+}
+
+.heart {
+  flex: none;
+  width: 34px;
+  height: 34px;
+}
+
+.support > span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.supportTitle {
+  font-family: var(--font-title);
+  font-size: 1.05rem;
+}
+
+.supportSub {
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+
+.legalLink {
+  min-height: 40px;
+  padding: 0 12px;
+  border: 0;
+  background: none;
+  color: var(--parchment);
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  opacity: 0.8;
+  cursor: pointer;
+}
+
+.credits {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  opacity: 0.55;
+}

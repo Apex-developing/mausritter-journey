@@ -15,6 +15,7 @@ interface TelegramWebApp {
   setHeaderColor?: (c: string) => void;
   setBackgroundColor?: (c: string) => void;
   isVersionAtLeast(v: string): boolean;
+  openLink?: (url: string) => void;
   colorScheme: 'light' | 'dark';
   platform: string;
   HapticFeedback?: {
@@ -122,6 +123,17 @@ export function haptic(kind: 'tap' | 'press' | 'drop' | 'error' | 'success' | 'w
   }
   const pattern = { tap: 5, press: 15, drop: 8, error: [20, 40, 20], success: 10, warning: [15, 30, 15] }[kind];
   navigator.vibrate?.(pattern);
+}
+
+/**
+ * Зовнішнє посилання. У Telegram — системний браузер через openLink (інакше сторінка
+ * відкриється всередині Mini App і закриє гру). Повертає true, якщо відкрили самі;
+ * false — нехай браузер відкриє посилання як звичайно (нова вкладка).
+ */
+export function openExternal(url: string): boolean {
+  if (!tg?.openLink) return false;
+  tg.openLink(url);
+  return true;
 }
 
 /**
