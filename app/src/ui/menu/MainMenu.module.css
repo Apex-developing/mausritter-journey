@@ -191,3 +191,16 @@
   line-height: 1.5;
   opacity: 0.55;
 }
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0 8px;
+}
+
+a.legalLink {
+  display: inline-flex;
+  align-items: center;
+}

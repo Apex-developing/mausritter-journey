@@ -11,6 +11,7 @@ export function ExternalLink({ href, onClick, ...rest }: AnchorHTMLAttributes<HT
       rel="noopener noreferrer"
       onClick={(e) => {
         onClick?.(e);
+        if (e.defaultPrevented) return;
         if (openExternal(href)) e.preventDefault();
       }}
     />

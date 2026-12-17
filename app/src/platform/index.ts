@@ -5,6 +5,12 @@
 
 export type Shell = 'web' | 'pwa' | 'telegram';
 
+/**
+ * Збірка для itch.io (`npm run build:itch`): гра у фреймі на домені itch, без
+ * сервіс-воркера, зі збереженнями окремо від основного сайту.
+ */
+export const IS_ITCH = import.meta.env.VITE_TARGET === 'itch';
+
 type HapticStyle = 'light' | 'medium' | 'heavy' | 'rigid' | 'soft';
 
 /** Мінімальний опис window.Telegram.WebApp — лише те, що використовуємо. */

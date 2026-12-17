@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "build:itch": "BASE_PATH=./ VITE_TARGET=itch npm run build",
+    "zip:itch": "npm run build:itch && cd dist-itch && rm -f ../mausritter-journey-itch.zip && zip -qr ../mausritter-journey-itch.zip .",
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc -b",

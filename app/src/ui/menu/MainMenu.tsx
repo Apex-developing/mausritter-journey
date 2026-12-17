@@ -8,6 +8,9 @@ import { useState } from 'react';
 import { ExternalLink } from '../ExternalLink';
 import { DONATE_URL, MAUSRITTER_COPYRIGHT } from './legal';
 import { LegalSheet } from './LegalSheet';
+import { ItchNotice } from '../promo/ItchNotice';
+import { PromoBanner } from '../promo/PromoBanner';
+import { SupportLink } from '../promo/SupportLink';
 import { lastCampaign } from './lastCampaign';
 import s from './MainMenu.module.css';
 
@@ -68,6 +71,8 @@ export function MainMenu({ onGo }: { onGo: (t: MenuTarget) => void }) {
         </button>
       )}
 
+      <ItchNotice />
+
       <nav className={s.items}>
         <button className={`${s.item} ${!last ? s.primary : ''}`} onClick={() => onGo('new')}>
           Нова пригода
@@ -110,9 +115,14 @@ export function MainMenu({ onGo }: { onGo: (t: MenuTarget) => void }) {
           </span>
         </ExternalLink>
 
-        <button className={s.legalLink} onClick={() => setLegal(true)}>
-          Ліцензія Mausritter і права
-        </button>
+        <PromoBanner />
+
+        <div className={s.links}>
+          <SupportLink className={s.legalLink} />
+          <button className={s.legalLink} onClick={() => setLegal(true)}>
+            Ліцензія Mausritter і права
+          </button>
+        </div>
         <p className={s.credits} lang="en">
           {MAUSRITTER_COPYRIGHT}
           <br />

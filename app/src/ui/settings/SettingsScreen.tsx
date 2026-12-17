@@ -6,6 +6,7 @@ import { useSettings, type AppSettings } from '../../state/settings';
 import { Button } from '../Button';
 import { saveJsonFile } from '../library/fileIO';
 import { useToast } from '../Toast';
+import { SupportLink } from '../promo/SupportLink';
 import { LegalSheet } from '../menu/LegalSheet';
 import s from './SettingsScreen.module.css';
 
@@ -173,6 +174,7 @@ export function SettingsScreen() {
             Ліцензія Mausritter і права
           </Button>
         </div>
+        <SupportLink className={s.support} />
         <p className={s.note} lang="en">
           Made by Sergii Trynchuk / Apex-Developing 2026
         </p>

@@ -132,3 +132,13 @@
     flex-basis: 28%;
   }
 }
+
+/* Тихе посилання на підтримку автора — лише на святковому фіналі. */
+.support {
+  align-self: center;
+  padding: 8px 12px;
+  color: var(--parchment);
+  font-size: 0.92rem;
+  text-underline-offset: 3px;
+  opacity: 0.75;
+}

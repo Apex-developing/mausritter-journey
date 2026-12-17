@@ -3,7 +3,11 @@ doc/
 
 node_modules/
 dist/
+dist-itch/
+*-itch.zip
 dev-dist/
+dist-itch/
+*-itch.zip
 coverage/
 *.log
 .DS_Store

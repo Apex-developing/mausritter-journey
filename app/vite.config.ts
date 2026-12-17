@@ -5,12 +5,17 @@ import { VitePWA } from 'vite-plugin-pwa'
 
 // BASE_PATH задається при збірці для GitHub Pages (/<repo>/); локально і на Cloudflare — «/».
 const base = process.env.BASE_PATH ?? '/'
+// VITE_TARGET=itch — збірка для itch.io: гра у фреймі на домені itch, тож без
+// сервіс-воркера й маніфесту, у власну теку, щоб не затерти збірку для сайту.
+const itch = process.env.VITE_TARGET === 'itch'
 
 export default defineConfig({
   base,
+  build: { outDir: itch ? 'dist-itch' : 'dist' },
   plugins: [
     react(),
     VitePWA({
+      disable: itch,
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
       manifest: {
@@ -31,7 +36,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,woff2,json}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,jpg,webp,woff2,json}'],
         // Шрифти лише для кирилиці й латиниці; деванагарі, грецька тощо не потрібні офлайн.
         globIgnores: ['**/*-{devanagari,greek,greek-ext,vietnamese}-*.woff2'],
         // PixiJS великий; дозволяємо кешувати бандли до 5 МБ.

@@ -1,0 +1,33 @@
+.notice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  border: 1.5px solid rgba(224, 168, 58, 0.45);
+  background: rgba(224, 168, 58, 0.1);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.notice p {
+  margin: 0;
+}
+
+.notice a {
+  color: var(--candle);
+  text-underline-offset: 3px;
+}
+
+.ok {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 0;
+  background: none;
+  color: var(--candle);
+  font-family: var(--font-title);
+  font-size: 0.95rem;
+  cursor: pointer;
+  touch-action: manipulation;
+}

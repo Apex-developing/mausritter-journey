@@ -8,6 +8,7 @@ import { MenuButton } from '../nav';
 import { useNav } from '../navContext';
 import { JournalSheet } from './Journal';
 import { adventureStats, storyMoments } from './journalLog';
+import { SupportLink } from '../promo/SupportLink';
 import { RecruitPicker } from './Recruits';
 import { plural, pluralWord } from './travel';
 import s from './Finale.module.css';
@@ -35,7 +36,23 @@ function Stats({ campaign }: { campaign: Campaign }) {
 }
 
 /** Каркас фінального екрана: заголовок, підсумок, поворотні миті, дії. */
-function Finale({ campaign, kicker, title, lead, tone, children }: { campaign: Campaign; kicker: string; title: string; lead: ReactNode; tone: 'gold' | 'grey'; children: ReactNode }) {
+function Finale({
+  campaign,
+  kicker,
+  title,
+  lead,
+  tone,
+  children,
+  after,
+}: {
+  campaign: Campaign;
+  kicker: string;
+  title: string;
+  lead: ReactNode;
+  tone: 'gold' | 'grey';
+  children: ReactNode;
+  after?: ReactNode;
+}) {
   const [journal, setJournal] = useState(false);
   const moments = storyMoments(campaign);
   return (
@@ -84,6 +101,7 @@ function Finale({ campaign, kicker, title, lead, tone, children }: { campaign: C
           Прочитати журнал
         </Button>
       </div>
+      {after}
       <JournalSheet campaign={campaign} open={journal} onClose={() => setJournal(false)} />
     </div>
   );
@@ -99,6 +117,7 @@ export function QuestComplete({ campaign }: { campaign: Campaign }) {
       campaign={campaign}
       tone="gold"
       kicker="Квест виконано"
+      after={<SupportLink className={s.support}>Сподобалася пригода? Підтримати автора на itch ↗</SupportLink>}
       title="Мишенята повернулися з перемогою"
       lead={
         <>

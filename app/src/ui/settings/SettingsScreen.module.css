@@ -64,3 +64,10 @@
   background: var(--parchment);
   color: var(--ink);
 }
+
+.support {
+  display: inline-block;
+  margin-top: 4px;
+  color: var(--candle);
+  text-underline-offset: 3px;
+}

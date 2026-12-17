@@ -48,3 +48,35 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # Та сама гра на itch.io (гра в браузері). Вмикається, коли в репозиторії задано
+  # змінну ITCH_GAME (Settings → Secrets and variables → Actions → Variables),
+  # наприклад «apex-developing/mausritter-journey», і секрет BUTLER_API_KEY
+  # (itch.io → Settings → API keys).
+  itch:
+    needs: build
+    if: vars.ITCH_GAME != ''
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm ci
+      - run: npm run build:itch
+      - name: Install butler
+        run: |
+          curl -sSL -o butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default
+          unzip -q butler.zip -d "$RUNNER_TEMP/butler"
+          chmod +x "$RUNNER_TEMP/butler/butler"
+          "$RUNNER_TEMP/butler/butler" -V
+      - name: Push to itch.io
+        env:
+          BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+          ITCH_GAME: ${{ vars.ITCH_GAME }}
+        run: '"$RUNNER_TEMP/butler/butler" push dist-itch "$ITCH_GAME:html5" --userversion "${GITHUB_SHA::7}"'
